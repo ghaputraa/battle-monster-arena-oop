@@ -415,13 +415,13 @@ class TkinterGameUI:
         w = max(840, self.canvas.winfo_width())
         if kode == "1":
             # Animasi Hero maju menebas
-            self.gambar_scene(hero_offset=110, monster_offset=12, efek_proyektil=(w - 225, 165, "#38BDF8", 24), teks_melayang=(w - 195, 105, f"-{res['damage']} DMG", "#38BDF8"))
+            self.gambar_scene(hero_offset=110, monster_offset=12, efek_proyektil=(w - 225, 165, "#38BDF8", 24), teks_melayang=(w - 195, 105, f"-{res.get('damage', 0)} DMG", "#38BDF8"))
         elif kode == "2":
             # Animasi Slash Nova ungu
-            self.gambar_scene(hero_offset=45, monster_offset=18, efek_proyektil=(w - 205, 165, "#A855F7", 42), teks_melayang=(w - 195, 95, f"-{res['damage']} NOVA!", "#E879F9"))
+            self.gambar_scene(hero_offset=45, monster_offset=18, efek_proyektil=(w - 205, 165, "#A855F7", 42), teks_melayang=(w - 195, 95, f"-{res.get('damage', 0)} NOVA!", "#E879F9"))
         else:
             # Animasi Heal Potion hijau
-            self.gambar_scene(hero_offset=0, monster_offset=0, efek_proyektil=(185, 165, "#22C55E", 32), teks_melayang=(185, 100, f"+{res['heal']} HP", "#4ADE80"))
+            self.gambar_scene(hero_offset=0, monster_offset=0, efek_proyektil=(185, 165, "#22C55E", 32), teks_melayang=(185, 100, f"+{res.get('heal', 40)} HP", "#4ADE80"))
 
         self.perbarui_hud_dan_log()
         self.root.after(650, lambda: self._lanjut_setelah_aksi_pemain(m))
@@ -458,7 +458,7 @@ class TkinterGameUI:
         res_m = m.serang(p)
         self.riwayat_log.append(f"[Ronde {self.ronde}] {res_m['pesan']}")
         warna_serang = "#EF4444" if res_m.get("is_crit") else "#F97316"
-        label_dmg = f"-{res_m['damage']} CRIT!" if res_m.get("is_crit") else f"-{res_m['damage']} DMG"
+        label_dmg = f"-{res_m.get('damage', 0)} CRIT!" if res_m.get("is_crit") else f"-{res_m.get('damage', 0)} DMG"
 
         self.gambar_scene(hero_offset=-14, monster_offset=-110, efek_proyektil=(205, 165, warna_serang, 28), teks_melayang=(185, 100, label_dmg, warna_serang))
         self.perbarui_hud_dan_log()
