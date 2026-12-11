@@ -7,7 +7,8 @@ Konsep OOP: Composition / Aggregation (menggabungkan objek Player, Monster, Scor
 from models.player import Player
 from models.monster import Monster
 from core.score_manager import ScoreManager
-from ui.interface import GameUI, TkinterGameUI
+from ui.interface import GameUI
+from ui.gui_tkinter import TkinterGameUI
 
 
 class BattleGame:

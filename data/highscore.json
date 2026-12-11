@@ -6,5 +6,37 @@
     "monster_dikalahkan": 3,
     "status": "MENANG",
     "waktu": "2026-12-11 20:00"
+  },
+  {
+    "nama": "Putra",
+    "skor": 650,
+    "stage": 3,
+    "monster_dikalahkan": 3,
+    "status": "MENANG",
+    "waktu": "2026-12-11 15:58"
+  },
+  {
+    "nama": "Ksatria Vinus",
+    "skor": 650,
+    "stage": 3,
+    "monster_dikalahkan": 3,
+    "status": "MENANG",
+    "waktu": "2026-12-11 17:53"
+  },
+  {
+    "nama": "Ksatria Vinus",
+    "skor": 650,
+    "stage": 3,
+    "monster_dikalahkan": 3,
+    "status": "MENANG",
+    "waktu": "2026-12-11 18:08"
+  },
+  {
+    "nama": "Ksatria Vinus",
+    "skor": 650,
+    "stage": 3,
+    "monster_dikalahkan": 3,
+    "status": "MENANG",
+    "waktu": "2026-12-11 18:13"
   }
 ]
