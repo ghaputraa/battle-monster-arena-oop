@@ -1,34 +1,43 @@
 """
 Modul: core/game_engine.py
 Penanggung Jawab: Neisya Zaqia Nurjamil (2021912025023)
-Konsep OOP: Composition / Aggregation (menggabungkan objek Player, Monster, ScoreManager, dan GameUI)
+Konsep OOP: Composition / Aggregation (menggabungkan objek Player, Monster, ScoreManager, dan GameUI/TkinterGameUI)
 """
 
 from models.player import Player
 from models.monster import Monster
 from core.score_manager import ScoreManager
-from ui.interface import GameUI
+from ui.interface import GameUI, TkinterGameUI
 
 
 class BattleGame:
     """Kelas utama pengendali alur pertarungan (Game Engine) Battle Monster Arena."""
 
-    def __init__(self):
-        self.ui = GameUI()                        # Composition: GameUI
-        self.score_mgr = ScoreManager()           # Composition: ScoreManager
+    def __init__(self, mode_gui: bool = False):
+        self.mode_gui = mode_gui
+        self.score_mgr = ScoreManager()
         self.player = None
         self.daftar_monster = []
+        self.ui = TkinterGameUI(self) if mode_gui else GameUI()
 
     def _siapkan_gelombang_monster(self) -> list:
-        """Membuat daftar 3 monster bertingkat untuk 3 stage permainan."""
         return [
             Monster("Goblin Penjaga", hp=70, attack_power=14, tipe_monster="Stage 1 - Normal", poin_hadiah=100),
             Monster("Orc Lapis Baja", hp=105, attack_power=19, tipe_monster="Stage 2 - Elite", poin_hadiah=200),
             Monster("Ignis Naga Api", hp=145, attack_power=24, tipe_monster="Stage 3 - BOSS", poin_hadiah=350),
         ]
 
+    def inisialisasi_sesi(self, nama_hero: str) -> None:
+        nama_bersih = nama_hero.strip() if nama_hero.strip() else "Ksatria Vinus"
+        self.player = Player(nama=nama_bersih, hp=120, attack_power=22)
+        self.score_mgr = ScoreManager()
+        self.daftar_monster = self._siapkan_gelombang_monster()
+
     def jalankan_aplikasi(self) -> None:
-        """Loop utama aplikasi dari Menu Utama hingga keluar."""
+        if self.mode_gui:
+            self.ui.jalankan()
+            return
+
         while True:
             pilihan = self.ui.tampilkan_menu()
             if pilihan == "1":
@@ -44,15 +53,8 @@ class BattleGame:
                 self.ui.tampilkan_pesan("Pilihan tidak valid. Silakan masukkan angka 1 - 4.")
 
     def mulai_permainan(self) -> None:
-        """Menginisialisasi sesi permainan baru dan menjalankan pertarungan antar-stage."""
         nama_hero = input("\nMasukkan nama Hero kamu (default: Ksatria Vinus): ").strip()
-        if not nama_hero:
-            nama_hero = "Ksatria Vinus"
-
-        self.player = Player(nama=nama_hero, hp=120, attack_power=22)
-        self.score_mgr = ScoreManager()
-        self.daftar_monster = self._siapkan_gelombang_monster()
-
+        self.inisialisasi_sesi(nama_hero)
         self.ui.tampilkan_pesan(f"Selamat datang di arena, {self.player.nama}! Bersiaplah bertarung!")
 
         semua_menang = True
@@ -62,7 +64,6 @@ class BattleGame:
                 semua_menang = False
                 break
 
-            # Jika monster kalah dan masih ada stage berikutnya
             if indeks < len(self.daftar_monster) - 1:
                 self.score_mgr.naik_level()
                 pulih_stage = self.player.pulihkan_hp(25)
@@ -79,7 +80,6 @@ class BattleGame:
         input("Tekan ENTER untuk kembali ke Menu Utama...")
 
     def _bertarung_satu_stage(self, monster: Monster) -> bool:
-        """Menjalankan gameplay loop berbasis giliran (turn-based) melawan satu monster."""
         ronde = 1
         while self.player.is_alive() and monster.is_alive():
             self.ui.tampilkan_status(self.player, monster, self.score_mgr, ronde)
@@ -98,7 +98,6 @@ class BattleGame:
         return self.player.is_alive()
 
     def giliran_pemain(self, monster: Monster) -> None:
-        """Memproses input aksi pemain hingga aksi berhasil dieksekusi."""
         while True:
             aksi = self.ui.tampilkan_aksi_pemain()
             if aksi == "1":
@@ -119,6 +118,5 @@ class BattleGame:
                 self.ui.tampilkan_pesan("Input tidak dikenal. Pilih 1, 2, atau 3.")
 
     def giliran_monster(self, monster: Monster) -> None:
-        """Memproses serangan balasan otomatis dari monster."""
         hasil = monster.serang(self.player)
         self.ui.tampilkan_pesan(hasil["pesan"])
