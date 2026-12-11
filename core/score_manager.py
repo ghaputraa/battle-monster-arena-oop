@@ -12,7 +12,7 @@ from datetime import datetime
 class ScoreManager:
     """Mengelola skor pertarungan, kenaikan stage/level, dan penyimpanan highscore JSON."""
 
-    def __init__(self, file_path: str = "data/highscore.json"):
+    def __init__(self, file_path: str = "data/local_highscore.json"):
         self.__skor = 0
         self.level = 1
         self.monster_dikalahkan = 0
@@ -24,8 +24,12 @@ class ScoreManager:
         if folder and not os.path.exists(folder):
             os.makedirs(folder, exist_ok=True)
         if not os.path.exists(self.file_path):
+            seed_data = []
+            if os.path.exists("data/highscore.json"):
+                with open("data/highscore.json", "r", encoding="utf-8") as sf:
+                    seed_data = json.load(sf)
             with open(self.file_path, "w", encoding="utf-8") as f:
-                json.dump([], f, indent=2)
+                json.dump(seed_data, f, indent=2, ensure_ascii=False)
 
     def get_skor(self) -> int:
         return self.__skor
