@@ -13,8 +13,8 @@ class ScoreManager:
     """Mengelola skor pertarungan, kenaikan stage/level, dan penyimpanan highscore JSON."""
 
     def __init__(self, file_path: str = "data/highscore.json"):
-        self.__skor = 0                  # Private attribute (Encapsulation)
-        self.level = 1                   # Public attribute (Stage saat ini)
+        self.__skor = 0
+        self.level = 1
         self.monster_dikalahkan = 0
         self.file_path = file_path
         self._pastikan_file_ada()
@@ -40,10 +40,11 @@ class ScoreManager:
         self.level += 1
         return self.level
 
-    def simpan_highscore(self, nama_pemain: str, status_akhir: str) -> list:
+    def simpan_highscore(self, nama_pemain: str, status_akhir: str, kelas_hero: str = "Ksatria") -> list:
         riwayat = self.muat_highscore()
         riwayat.append({
             "nama": nama_pemain,
+            "kelas": kelas_hero,
             "skor": self.__skor,
             "stage": self.level,
             "monster_dikalahkan": self.monster_dikalahkan,

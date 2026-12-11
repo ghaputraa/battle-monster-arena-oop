@@ -1,11 +1,7 @@
 """
-Titik Masuk Utama (Entry Point) Aplikasi Battle Monster Arena
+Titik Masuk Utama (Entry Point) Aplikasi Battle Monster Arena V2
 Penanggung Jawab Integrasi: Angga Putra Prasetia Nugraha (2021912025003)
 Program Studi Sistem Informasi — ITB VINUS Bogor (2026)
-
-Cara menjalankan:
-  - Mode Terminal/CLI : python main.py
-  - Mode Visual 2D GUI: python main.py --gui
 """
 
 import sys
