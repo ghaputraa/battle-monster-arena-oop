@@ -20,7 +20,6 @@ class ScoreManager:
         self._pastikan_file_ada()
 
     def _pastikan_file_ada(self) -> None:
-        """Membuat folder dan file JSON bawaan jika belum tersedia."""
         folder = os.path.dirname(self.file_path)
         if folder and not os.path.exists(folder):
             os.makedirs(folder, exist_ok=True)
@@ -29,23 +28,19 @@ class ScoreManager:
                 json.dump([], f, indent=2)
 
     def get_skor(self) -> int:
-        """Getter untuk membaca nilai skor private."""
         return self.__skor
 
     def tambah_skor(self, poin: int) -> int:
-        """Menambahkan poin ke skor secara tervalidasi."""
         if poin > 0:
             self.__skor += poin
         return self.__skor
 
     def naik_level(self) -> int:
-        """Menaikkan stage/level permainan setelah monster dikalahkan."""
         self.monster_dikalahkan += 1
         self.level += 1
         return self.level
 
     def simpan_highscore(self, nama_pemain: str, status_akhir: str) -> list:
-        """Menyimpan hasil skor ke file JSON dan mengembalikan 5 peringkat teratas."""
         riwayat = self.muat_highscore()
         riwayat.append({
             "nama": nama_pemain,
@@ -55,7 +50,6 @@ class ScoreManager:
             "status": status_akhir,
             "waktu": datetime.now().strftime("%Y-%m-%d %H:%M")
         })
-        # Urutkan dari skor tertinggi ke terendah, ambil top 5
         riwayat.sort(key=lambda item: item["skor"], reverse=True)
         riwayat = riwayat[:5]
 
@@ -64,7 +58,6 @@ class ScoreManager:
         return riwayat
 
     def muat_highscore(self) -> list:
-        """Membaca daftar riwayat skor tertinggi dari file JSON."""
         try:
             with open(self.file_path, "r", encoding="utf-8") as f:
                 data = json.load(f)

@@ -5,7 +5,7 @@ Program Studi Sistem Informasi — ITB VINUS Bogor (2026)
 
 Cara menjalankan:
   - Mode Terminal/CLI : python main.py
-  - Mode Tkinter GUI  : python main.py --gui
+  - Mode Visual 2D GUI: python main.py --gui
 """
 
 import sys

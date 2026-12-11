@@ -1,7 +1,7 @@
 """
 Modul: ui/interface.py
 Penanggung Jawab: Itsna Najmiatun Nafisah (2021912025015) & Selviana Putri (2021912025032)
-Konsep OOP: Abstraction & Dual-Mode Interface (Terminal/CLI & Visual 2D Canvas Tkinter GUI)
+Konsep OOP: Abstraction & Modular Terminal/CLI Interface
 """
 
 

@@ -18,11 +18,7 @@ class Player(Character):
         self.potion_count = 3
 
     def serang(self, target: Character) -> dict:
-        """
-        Polymorphism (Method Overriding):
-        Serangan pedang standar dengan variasi damage acak (+0 s.d. +6)
-        serta memulihkan +10 Mana setiap kali menyerang.
-        """
+        """Polymorphism: Serangan pedang dasar + variasi acak dan pemulihan +10 Mana."""
         bonus = random.randint(0, 6)
         total_damage = self._attack_power + bonus
         target.terima_damage(total_damage)
@@ -35,41 +31,41 @@ class Player(Character):
         }
 
     def jurus_spesial(self, target: Character) -> dict:
-        """Menyerang dengan kekuatan ganda (1.8x) menggunakan 30 Mana."""
+        """Jurus Slash Nova (1.8x damage) dengan biaya 30 Mana."""
         biaya_mana = 30
         if self.mana < biaya_mana:
             return {
-                "aksi": "Jurus Spesial",
+                "aksi": "Slash Nova",
                 "damage": 0,
                 "berhasil": False,
                 "pesan": f"Mana tidak cukup! Butuh {biaya_mana} Mana (saat ini: {self.mana})."
             }
 
         self.mana -= biaya_mana
-        total_damage = int(self._attack_power * 1.8) + random.randint(2, 8)
+        total_damage = int(self._attack_power * 1.8) + random.randint(3, 8)
         target.terima_damage(total_damage)
         return {
-            "aksi": "Jurus Spesial (Slash Nova)",
+            "aksi": "Slash Nova",
             "damage": total_damage,
             "berhasil": True,
             "pesan": f"{self.nama} melepaskan SLASH NOVA ke {target.nama} sebesar {total_damage} DMG!"
         }
 
     def gunakan_potion(self) -> dict:
-        """Menggunakan Health Potion untuk memulihkan 40 HP."""
+        """Memulihkan +40 HP menggunakan stok Potion."""
         if self.potion_count <= 0:
             return {
-                "aksi": "Gunakan Potion",
-                "heal": 0,
+                "aksi": "Minum Potion",
                 "berhasil": False,
-                "pesan": "Health Potion sudah habis!"
+                "heal": 0,
+                "pesan": "Stok Potion sudah habis!"
             }
 
         self.potion_count -= 1
         pulih = self.pulihkan_hp(40)
         return {
-            "aksi": "Gunakan Potion",
-            "heal": pulih,
+            "aksi": "Minum Potion",
             "berhasil": True,
-            "pesan": f"{self.nama} meminum Health Potion dan memulihkan +{pulih} HP! (Sisa Potion: {self.potion_count})"
+            "heal": pulih,
+            "pesan": f"{self.nama} meminum Potion (+{pulih} HP). Sisa Potion: {self.potion_count}."
         }
